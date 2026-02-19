@@ -92,7 +92,7 @@ const experience = [
   {
     title: "VDC Software Developer",
     org: "Atlantic Constructors Inc.",
-    period: "May 2024 - Present",
+    period: "May 2025 - Present",
     description:
       "Building C# Revit add-ins to automate fabrication workflows (duct checks, parameter pushers, hanger tools) and streamline coordination across teams.",
   },
