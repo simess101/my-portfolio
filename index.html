@@ -1,13 +1,146 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Shane Simes · Portfolio</title>
-  </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.jsx"></script>
-  </body>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shane Simes</title>
+<meta name="description" content="Shane Simes, VDC Software Developer in Richmond, VA. Security tools, memory forensics and machine learning projects.">
+<meta property="og:title" content="Shane Simes">
+<meta property="og:description" content="Security tools, memory forensics and machine learning. VDC Software Developer at Atlantic Constructors.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#ffffff">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;800&family=Libre+Caslon+Text:wght@400;700&family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="page">
+
+  <div class="topbar mono">
+    <span>~/shane-simes</span>
+    <div class="tb-btns">
+      <button type="button" class="chip" data-type="help">[?] HELP</button>
+      <button type="button" class="chip" data-type="clear">[^L] CLEAR</button>
+      <button type="button" class="chip" id="themeBtn">[^M] DARK MODE</button>
+    </div>
+  </div>
+
+  <main id="home">
+    <div class="title">
+      <h1>Shane Simes</h1>
+      <span class="tagline">Software for security and forensics.</span>
+    </div>
+    <div id="dump" class="dump mono" aria-label="Shane Simes, VDC Software Developer at Atlantic Constructors, Richmond, Virginia. BS Computer Science, VCU, 2025. MS Computer Science, VCU, expected Fall 2027."></div>
+    <div class="session mono">
+      <div id="session" aria-live="polite"></div>
+      <div id="promptWrap" hidden>
+        <div class="prompt">
+          <label for="cmd">~ $</label>
+          <input id="cmd" autocomplete="off" spellcheck="false" placeholder="type a command, or help">
+        </div>
+        <div class="choices" id="choices"></div>
+      </div>
+      <p id="skipHint" class="skip">[ press enter to skip ]</p>
+    </div>
+  </main>
+
+  <div id="sections">
+
+    <section id="projects" class="view" aria-labelledby="projects-h" hidden>
+      <div class="view-head">
+        <h2 id="projects-h" class="label">Projects</h2>
+        <span class="mono sub small">Pick a project to run it in the terminal.</span>
+      </div>
+      <div class="two-col">
+        <div class="col-left" id="groups"></div>
+        <div class="col-right sticky">
+          <div class="term">
+            <div class="term-head mono">
+              <span id="projTitle">TERMINAL</span>
+              <div class="term-btns">
+                <button type="button" class="chip" id="prevBtn">PREV</button>
+                <button type="button" class="chip" id="nextBtn">NEXT</button>
+                <button type="button" class="chip" id="autoBtn" aria-pressed="true">AUTO ON</button>
+              </div>
+            </div>
+            <div class="term-body mono tall" id="projLines"></div>
+          </div>
+          <div class="term-foot mono">
+            <span>Sample runs with example data.</span>
+            <a id="projSource" href="#">Source on GitHub</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="work" class="view" aria-labelledby="work-h" hidden>
+      <div class="two-col">
+        <div class="col-left">
+          <span class="label">Work</span>
+          <h2 id="work-h" class="serif-h">VDC Software Developer, Atlantic Constructors</h2>
+          <span class="mono small">May 2025 to present · Richmond, VA · intern, then developer from August 2025</span>
+          <div id="workItems" class="work-items"></div>
+        </div>
+        <div class="col-right stack">
+          <p class="lede">I build and maintain the in-house Revit tools our Virtual Design and Construction team uses to model and check MEP fabrication work. Most requests start with an engineer or detailer describing a slow, repetitive step, and end with a tool that does it in one click.</p>
+          <figure class="term">
+            <div class="term-head mono"><span>TERMINAL · connected run check</span></div>
+            <div class="term-body mono small-term" id="workLines"></div>
+          </figure>
+          <div class="mono sub tiny">Sample run with example data. Picks two ends of a run, walks every connected part between them, then checks each fitting against the standards.</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="research" class="view" aria-labelledby="research-h" hidden>
+      <span class="label">Research</span>
+      <div class="research">
+        <figure class="term greenhouse">
+          <div class="term-head mono"><span>GREENHOUSE · sample session</span></div>
+          <div class="term-body mono small-term" id="plantLines"></div>
+        </figure>
+        <div class="paper">
+          <span class="mono small">December 2025 · XXVIII Generative Art International Conference (GA2025), Rome</span>
+          <h2 id="research-h" class="serif-h big">Emotional Plant Care Simulator</h2>
+          <span class="small">J. Rother, K. Lyons, S. Huffman, P. Falcon, W. Lee, <b>S. Simes</b></span>
+          <span class="small sub">A collaborative project developed by a mix of VCU art and engineering students.</span>
+          <p class="abstract">A VR experience set in a cozy greenhouse where players nurture plants that grow in response to their emotions. Each session, a seedling evolves as the player speaks, and an LLM analyzes the speech transcript with help from a vocal timbre analysis model developed by VCU Engineering graduates. Those emotions control how the plant grows, turning the greenhouse into a visual diary across sessions.</p>
+          <div class="paper-actions">
+            <a class="btn-solid mono" href="https://generativeart.com/XXVIIIGenerativeArt.pdf#page=223">Read the paper</a>
+            <span class="mono sub small">GA2025 proceedings, page 223</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div id="viewPrompt" class="view-prompt mono" hidden>
+      <div id="blockLines"></div>
+      <div class="prompt">
+        <label for="cmd2" id="viewLabel">~ $</label>
+        <input id="cmd2" autocomplete="off" spellcheck="false" placeholder="type a command, or clear to go back">
+      </div>
+      <div class="choices" id="choices2"></div>
+    </div>
+
+  </div>
+
+  <footer id="footer">
+    <div class="foot-links">
+      <a href="mailto:simess@vcu.edu">simess@vcu.edu</a>
+      <a href="https://github.com/simess101">GitHub</a>
+      <a href="https://www.linkedin.com/in/simess/">LinkedIn</a>
+      <a href="Shane_Simes_Resume.pdf" class="hide-mobile">Resume (PDF)</a>
+    </div>
+    <div class="foot-right mono">
+      <span id="readout" aria-hidden="true"></span>
+      <span><a href="https://booth-log.pages.dev/">Booth Log</a>, my film review site</span>
+    </div>
+  </footer>
+
+</div>
+<script src="app.js"></script>
+</body>
 </html>
